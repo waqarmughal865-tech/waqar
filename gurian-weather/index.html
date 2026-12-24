@@ -689,9 +689,12 @@ h1{margin:0;font-size:25px;letter-spacing:.2px;text-shadow:0 2px 12px rgba(0,0,0
 #refreshBtn:active{transform:scale(.95)}
 #refreshBtn.spin{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.card{background:rgba(15,35,60,.55);border:1px solid rgba(255,255,255,.22);border-radius:22px;margin:14px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.card{background:rgba(15,35,60,.55);border:1px solid rgba(255,255,255,.22);border-radius:22px;margin:14px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.card.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.bigicon,.verdict .vicon,.countdown{animation:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero{text-align:center;padding:22px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.07))}
+.badgerow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .live{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.30);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
 .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
@@ -711,33 +714,43 @@ h1 .ic{color:#bae6fd}h2.sec .ic{color:#fbbf24;margin-right:2px}.chips span .ic{c
 .big{font-size:92px;font-weight:850;line-height:1;letter-spacing:-2px;text-shadow:0 6px 26px rgba(0,0,0,.35)}
 .big sup{font-size:42px;letter-spacing:0}
 .cond{font-size:23px;font-weight:800;margin-top:6px}
-.feels{opacity:.92;font-size:14.5px;margin-top:5px}
+.feels{opacity:.95;font-size:14.5px;margin-top:5px;line-height:1.5}
+.sunarc{margin:14px auto 2px;max-width:340px}
+.sunarc svg{width:100%;height:auto;display:block}
+.sunarc .lbl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;opacity:.92;margin-top:2px}
+.warrow{display:inline-block;transition:transform .8s ease}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:17px}
 .chips div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:11px 3px}
-.chips b{display:block;font-size:16.5px}.chips span{font-size:11px;opacity:.88}
+.chips b{display:block;font-size:15.5px;white-space:nowrap}.chips span{font-size:10.5px;opacity:.9;line-height:1.25;display:block;margin-top:2px}
 .verdict{border:2px solid rgba(251,191,36,.75);background:linear-gradient(150deg,rgba(245,158,11,.30),rgba(14,116,144,.30))}
-.verdict .vicon{float:left;margin:2px 14px 4px 0;line-height:0;animation:float 3s ease-in-out infinite}
+.verdict .vhead{display:flex;gap:14px;align-items:center}
+.verdict .vicon{flex:none;line-height:0;animation:float 3s ease-in-out infinite}
 .verdict h2{margin:0 0 6px;font-size:21px;line-height:1.35}
 .verdict p{margin:5px 0;font-size:15.5px;line-height:1.6}
-.countdown{display:inline-flex;align-items:center;gap:7px;background:#f59e0b;color:#1c1005;font-weight:850;border-radius:999px;padding:7px 15px;margin-top:8px;font-size:15px;box-shadow:0 6px 16px rgba(245,158,11,.5)}
+.countdown{display:inline-flex;align-items:center;gap:7px;background:#f59e0b;color:#1c1005;font-weight:850;border-radius:999px;padding:8px 16px;margin-top:10px;font-size:15.5px;box-shadow:0 6px 16px rgba(245,158,11,.5);font-variant-numeric:tabular-nums}
+.cbar{height:9px;border-radius:99px;background:rgba(0,0,0,.32);margin-top:11px;overflow:hidden}
+.cbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#fbbf24);transition:width 1s ease}
+.clabel{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-top:5px;font-weight:700}
+.tip{margin-top:13px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.55}
+.tip b{color:#fde68a}
 h2.sec{margin:2px 0 4px;font-size:20px}
 .small{font-size:12.5px;opacity:.88;line-height:1.55}
-.map{height:430px;border-radius:17px;overflow:hidden;background:#0b1c2c;border:1px solid rgba(255,255,255,.25);z-index:0}
-.map.smallmap{height:360px}
+.map{height:min(430px,62vh);border-radius:17px;overflow:hidden;background:#0b1c2c;border:1px solid rgba(255,255,255,.25);z-index:0}
+.map.smallmap{height:min(360px,54vh)}
 .leaflet-container{font:inherit;background:#0b1c2c}
 .controls{display:flex;align-items:center;gap:11px;margin-top:13px}
 .playbtn{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:21px;font-weight:800;flex:none;box-shadow:0 7px 18px rgba(37,99,235,.5)}
 .playbtn:active{transform:scale(.93)}
-.controls input[type=range]{flex:1;accent-color:#f59e0b;height:30px}
+.controls input[type=range]{flex:1;accent-color:#f59e0b;height:36px;min-width:0}
 .timelabel{font-weight:800;font-size:15px;background:rgba(0,0,0,.32);padding:8px 12px;border-radius:11px;white-space:nowrap}
 .legend{display:flex;gap:16px;margin-top:10px;font-size:13px;font-weight:700}
 .legend i{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:6px;vertical-align:-2px}
-.nowcast{display:flex;align-items:flex-end;gap:4px;height:92px;margin-top:14px}
+.nowcast{display:flex;align-items:flex-end;gap:3px;height:104px;margin-top:14px}
 .nc{flex:1;text-align:center}
 .nc .bar{margin:0 auto;width:78%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#7dd3fc,#2563eb);min-height:3px;transition:height .6s}
 .nc.snowbar .bar{background:linear-gradient(180deg,#fff,#cbd5e1)}
-.nc .t{font-size:9.5px;opacity:.85;margin-top:5px;writing-mode:vertical-rl}
-#chart{width:100%;height:210px;display:block}
+.nc .t{font-size:9px;opacity:.9;margin-top:5px;white-space:nowrap;transform:rotate(-38deg);transform-origin:top center;height:22px;font-weight:700}
+#chart{width:100%;height:220px;display:block}
 .scroll{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
 .hour{min-width:76px;text-align:center;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:12px 4px;scroll-snap-align:start}
 .hour.now{border-color:#fbbf24;background:rgba(245,158,11,.28)}
@@ -746,15 +759,21 @@ h2.sec{margin:2px 0 4px;font-size:20px}
 .day{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.16)}
 .day:last-child{border-bottom:0}
 .day .icw{width:42px;text-align:center;line-height:0}
-.day .nm{width:104px}.day .nm b{display:block;font-size:15px}.day .nm small{opacity:.85;font-size:11.5px}
+.day .nm{width:92px;flex:none}.day .nm b{display:block;font-size:15px}.day .nm small{opacity:.85;font-size:11.5px}
 .range{flex:1;height:9px;border-radius:99px;background:rgba(0,0,0,.30);position:relative}
 .range i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#fbbf24,#f97316)}
-.day .temps{font-weight:800;font-size:15px;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-th,td{padding:9px 5px;text-align:left;border-bottom:1px solid rgba(255,255,255,.16)}
+.day .temps{font-weight:800;font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day{cursor:pointer}.day .more{display:none;width:100%;font-size:13px;opacity:.95;padding:2px 0 4px 52px;line-height:1.6}
+.day.open{flex-wrap:wrap}.day.open .more{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;white-space:nowrap;text-align:left;border-bottom:1px solid rgba(255,255,255,.16)}
 th{opacity:.85;font-size:12px}
 tr.median td{font-weight:850;background:rgba(245,158,11,.22)}
 .err{background:rgba(127,29,29,.75)}
+#sticky{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none;transform:translateY(-110%);transition:transform .35s ease}
+#sticky.show{transform:none}
+#sticky .pill{margin-top:8px;background:rgba(8,25,47,.92);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.4);display:flex;gap:9px;align-items:center}
+#sticky .pill .ic{color:#fde68a}
 footer{text-align:center;font-size:12px;opacity:.82;padding:8px 18px 30px;line-height:1.7}
 
 
@@ -775,7 +794,7 @@ body.foggy{background:linear-gradient(180deg,#475569 0%,#7d8ea3 55%,#a8b6c4 100%
   radial-gradient(ellipse 420px 110px at 58% 30%,rgba(255,255,255,.45),transparent 70%),
   radial-gradient(ellipse 300px 80px at 84% 55%,rgba(255,255,255,.5),transparent 70%);
  animation:drift 110s linear infinite;will-change:transform}
-.cloudlayer.c2{top:16%;animation-duration:140s;transform:scale(1.25)}
+.cloudlayer.c2{top:16%;animation-duration:140s;height:420px}
 .cloudlayer.c3{top:38%;animation-duration:200s;opacity:0}
 @keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 body.cloudy .cloudlayer.c1{opacity:.75}body.cloudy .cloudlayer.c2{opacity:.55}body.cloudy .cloudlayer.c3{opacity:.35}
@@ -788,7 +807,7 @@ body.foggy #fog{opacity:1}
 .card{background:linear-gradient(155deg,rgba(30,58,95,.72),rgba(12,30,54,.72));border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 26px rgba(2,6,23,.32)}
 .big{color:#fff}
 .hero{padding-top:26px}
-#modeBadge{display:inline-flex;align-items:center;gap:6px;margin-left:8px;background:rgba(34,197,94,.28);border:1px solid rgba(74,222,128,.7);
+#modeBadge{display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,.28);border:1px solid rgba(74,222,128,.7);
  color:#dcfce7;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;vertical-align:middle}
 #modeBadge.off{background:rgba(245,158,11,.3);border-color:rgba(251,191,36,.8);color:#fef3c7}
 #modeBadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80}
@@ -809,6 +828,7 @@ body.foggy #fog{opacity:1}
 <div id="fog"></div></div>
 <canvas id="fx"></canvas>
 <div id="app">
+<div id="sticky"><div class="pill"><span id="stickyIcon"></span><span id="stickyText">Gurian</span></div></div>
 <div id="pull">Chhoro, refresh ho jayega</div>
 <header>
   <div><h1><span data-icon="mountain"></span> Gurian Weather</h1><div class="sub">Gurian Masjid, Saidpur, Muzaffarabad AJK<br>Unchai 1,521 meter · 34.4918, 73.4927</div></div>
@@ -816,11 +836,12 @@ body.foggy #fog{opacity:1}
 </header>
 
 <div class="card hero">
-  <span class="live"><span class="dot"></span><span id="updated">Live mausam load ho raha hai…</span></span><span id="modeBadge">LIVE UPDATE</span>
+  <div class="badgerow"><span class="live"><span class="dot"></span><span id="updated">Live mausam load ho raha hai…</span></span><span id="modeBadge">LIVE UPDATE</span></div>
   <div class="bigicon" id="bigicon"></div>
   <div class="big"><span id="temp">--</span><sup>°C</sup></div>
   <div class="cond" id="cond">…</div>
   <div class="feels" id="feels"></div>
+  <div class="sunarc" id="sunarc"></div>
   <div class="chips">
     <div><b id="hum">--%</b><span><span data-icon="drop"></span> Nami</span></div>
     <div><b id="wind">--</b><span><span data-icon="wind"></span> Hawa km/h</span></div>
@@ -830,10 +851,12 @@ body.foggy #fog{opacity:1}
 </div>
 
 <div class="card verdict" id="verdictCard">
-  <div class="vicon" id="vicon"></div>
-  <h2 id="vtitle">Barish / Barf ka faisla</h2>
+  <div class="vhead"><div class="vicon" id="vicon"></div><h2 id="vtitle">Barish / Barf ka faisla</h2></div>
   <p id="vtext">5 models ka muqabla ho raha hai…</p>
   <span class="countdown" id="vcount" style="display:none"></span>
+  <div class="cbar" id="cbar" style="display:none"><i id="cfill"></i></div>
+  <div class="clabel" id="clabel" style="display:none"><span>Abhi</span><span id="cwhen"></span></div>
+  <div class="tip" id="vtip" style="display:none"></div>
   <p class="small" id="vspread"></p>
 </div>
 
@@ -853,7 +876,8 @@ body.foggy #fog{opacity:1}
     <input type="range" id="radarSlider" min="0" max="0" value="0">
     <span class="timelabel" id="radarTime">--:--</span>
   </div>
-  <p class="small" id="radarNote"></p>
+  <div class="legend"><span><i style="background:#22c55e"></i>Halki</span><span><i style="background:#eab308"></i>Darmiyani</span><span><i style="background:#ef4444"></i>Tez barish/barf</span></div>
+  <p class="small" id="radarNote">Radar load ho raha hai…</p>
 </div>
 
 <div class="card">
@@ -871,7 +895,7 @@ body.foggy #fog{opacity:1}
 <div class="card">
   <h2 class="sec"><span data-icon="chart"></span> Agle 48 ghante ka graph</h2>
   <div class="small">Peeli line = temperature · neelay/safed bar = barish/barf</div>
-  <canvas id="chart" width="900" height="420"></canvas>
+  <canvas id="chart"></canvas>
 </div>
 
 <div class="card">
@@ -891,7 +915,7 @@ body.foggy #fog{opacity:1}
   <tbody id="modelRows"></tbody></table>
 </div>
 
-<footer>Data: Open-Meteo (5 models) + RainViewer radar<br>Har 5 minute khud update hota hai · Neeche kheench kar bhi refresh kar sakte ho<br>Gurian Weather live page v1.3 · Changing khud live ho jati hai, app dobara install nahi karna parta</footer>
+<footer>Data: Open-Meteo (5 models) + RainViewer radar<br>Har 5 minute khud update hota hai · Neeche kheench kar bhi refresh kar sakte ho<br>Gurian Weather live page v1.4 · Changing khud live ho jati hai, app dobara install nahi karna parta</footer>
 </div>
 
 <script>
@@ -959,15 +983,17 @@ var ICON_PATHS={
  check:'<circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/>',
  play:'<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/>',
  pause:'<path d="M8 5h3v14H8zM13.5 5h3v14h-3z" fill="currentColor" stroke="none"/>',
- star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 9.7l5.9-.8z"/>'
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 9.7l5.9-.8z"',
+ arrow:'<path d="M12 20V5M6 10.5L12 4.5l6 6"/>',
+ jacket:'<path d="M9 4L4.5 7 6 11l2-1v9.5h8V10l2 1 1.5-4L15 4a3 3 0 0 1-6 0z"/>'
 };
 function icon(name,cls){return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON_PATHS[name]||ICON_PATHS.cloud)+'</svg>'}
 function dirName(deg){var d=["shumal","shumal-mashriq","mashriq","janub-mashriq","janub","janub-maghrib","maghrib","shumal-maghrib"];return d[Math.round(((deg%360)+360)%360/45)%8]}
 
 /* ---------- particles ---------- */
-var fxMode="stars",particles=[];
+var fxMode="stars",particles=[],lastChartData=null;
 function setupFx(){var c=$("fx");c.width=innerWidth;c.height=innerHeight}
-var rzT=null;addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(setupFx,180)});setupFx();
+var rzT=null;addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){setupFx();if(lastChartData)drawChart(lastChartData)},220)});setupFx();
 function setFx(mode){if(mode===fxMode&&particles.length)return;fxMode=mode;particles=[];
   var n=mode==="rain"?64:mode==="snow"?52:mode==="none"?0:36;
   for(var i=0;i<n;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.6+Math.random()*1.8,r:1+Math.random()*2.6,o:.25+Math.random()*.65,ph:Math.random()*6.28});}
@@ -998,11 +1024,15 @@ function baseMap(id,zoom){
   L.marker([LAT,LON],{icon:L.divIcon({className:"",html:'<div class="pinwrap"><div class="ring"></div><div class="pin">'+icon("pin")+'</div></div>',iconSize:[44,44],iconAnchor:[22,40]})}).addTo(m).bindPopup("Gurian Masjid");
   return m;
 }
-var radarMap=null,fcMap=null,radarLayers=[],radarFrames=[],radarIdx=0,radarTimer=null,fcCircles=[],gridData=null,fcTimer=null,radarHost="";
+var radarMap=null,fcMap=null,radarLayers=[],radarFrames=[],radarIdx=0,radarTimer=null,fcCircles=[],gridData=null,fcTimer=null,radarHost="",radarLiveIdx=-1,lastCons=null,countTarget=null,countKind="";
 function initRadarMap(){if(radarMap)return;radarMap=baseMap("radarMap",8);
   setTimeout(function(){radarMap.invalidateSize()},60);loadRadar().catch(function(){});}
 function initFcMap(){if(fcMap)return;fcMap=baseMap("fcMap",7);
-  setTimeout(function(){fcMap.invalidateSize()},60);loadGrid().catch(function(){});}
+  setTimeout(function(){fcMap.invalidateSize()},60);
+  if(gridData&&!fcCircles.length){
+    gridData.pts.forEach(function(p){var c=L.circle(p,{radius:9000,color:"transparent",fillColor:"#38bdf8",fillOpacity:0,weight:0}).addTo(fcMap);fcCircles.push(c)});
+    showForecastHour(0);
+  }else loadGrid().catch(function(){});}
 function initMapsLazy(){
   if(!("IntersectionObserver" in window)){initRadarMap();initFcMap();return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -1030,7 +1060,7 @@ function showRadar(i){
   radarLayers.forEach(function(l,j){if(l)l.setOpacity(j===radarIdx?0.72:0)});
   var t=new Date(radarFrames[radarIdx].time*1000);
   var h=t.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;
-  $("radarTime").textContent=h+":"+String(t.getMinutes()).padStart(2,"0")+" "+ap+(radarIdx===radarFrames.length-1?" · LIVE":"");
+  $("radarTime").textContent=h+":"+String(t.getMinutes()).padStart(2,"0")+" "+ap+(radarIdx===radarLiveIdx?" · LIVE":radarIdx>radarLiveIdx?" · andaza":"");
   $("radarSlider").value=radarIdx;
 }
 $("radarSlider").addEventListener("input",function(){stopRadar();showRadar(+this.value)});
@@ -1045,18 +1075,22 @@ function loadRadar(){
   return fetch("https://api.rainviewer.com/public/weather-maps.json").then(function(r){return r.json()}).then(function(d){
     radarLayers.forEach(function(l){if(l)radarMap.removeLayer(l)});radarLayers=[];
     radarHost=d.host;
-    radarFrames=(d.radar.past||[]).concat(d.radar.nowcast||[]);
+    var past=d.radar.past||[];
+    radarFrames=past.concat(d.radar.nowcast||[]);
+    radarLiveIdx=past.length-1;
     $("radarSlider").max=radarFrames.length-1;
-    showRadar(radarFrames.length-1);
+    showRadar(Math.max(0,radarLiveIdx));
   });
 }
 /* forecast map from a real 5x5 model grid */
 function loadGrid(){
+  if(gridData&&fcMap&&fcCircles.length){showForecastHour(+$("fcSlider").value||0);return Promise.resolve()}
   var lats=[],lons=[],pts=[];
   [-0.6,-0.3,0,0.3,0.6].forEach(function(dy){[-0.7,-0.35,0,0.35,0.7].forEach(function(dx){lats.push((LAT+dy).toFixed(4));lons.push((LON+dx).toFixed(4));pts.push([LAT+dy,LON+dx])})});
   var url="https://api.open-meteo.com/v1/forecast?latitude="+lats.join(",")+"&longitude="+lons.join(",")+"&hourly=precipitation,snowfall&timezone=Asia%2FKarachi&forecast_days=4";
   return fetch(url).then(function(r){return r.json()}).then(function(d){
     gridData={pts:pts,times:d[0].hourly.time,series:d};
+    if(lastCur)updateRadarNote(lastCur);
     if(!fcMap)return;
     fcCircles.forEach(function(c){fcMap.removeLayer(c)});fcCircles=[];
     pts.forEach(function(p){var c=L.circle(p,{radius:9000,color:"transparent",fillColor:"#38bdf8",fillOpacity:0,weight:0}).addTo(fcMap);fcCircles.push(c)});
@@ -1090,23 +1124,69 @@ $("fcPlay").addEventListener("click",function(){
 });
 
 /* ---------- weather data ---------- */
-var lastLoad=0;
+var lastLoad=0,lastCur=null;
+function updateRadarNote(cur){
+  if(!gridData)return;
+  var gi=hourIndex(gridData.times),best=null;
+  gridData.series.forEach(function(s,j){
+    var amt=Math.max(s.hourly.precipitation[gi]||0,s.hourly.snowfall[gi]||0);
+    if(amt>0.1){var p=gridData.pts[j],dist=Math.sqrt(Math.pow((p[0]-LAT)*111,2)+Math.pow((p[1]-LON)*91,2));
+      if(!best||dist<best.dist)best={dist:dist,p:p,snow:(s.hourly.snowfall[gi]||0)>0.08};}
+  });
+  $("radarNote").textContent=(best?
+    "Sab se qareeb "+(best.snow?"barf":"barish")+" takreeban "+Math.round(best.dist)+" km door, "+
+    dirName(Math.atan2(best.p[1]-LON,best.p[0]-LAT)*180/Math.PI)+" ki taraf hai. ":
+    "Aas paas ke ilaqay mein is waqt barish/barf nazar nahi aa rahi. ")+
+    "Badal hawa ke saath "+dirName((cur.wind_direction_10m+180)%360)+" ki taraf barh rahe hain ("+Math.round(cur.wind_speed_10m)+" km/h).";
+}
 function animateTemp(to){
   var el=$("temp"),from=parseFloat(el.textContent)||0,t0=performance.now();
   (function step(t){var k=Math.min(1,(t-t0)/900);el.textContent=(from+(to-from)*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(step)})(t0);
 }
-function render(main,multi,fromCache){
+function showTip(cur,kind,rainTot,snowTot){
+  var t="";
+  if(kind==="snow")t="<b>Mashwara:</b> garam kapray aur mazboot jootay tayyar rakho"+(snowTot>=5?", barf achi khaasi jam sakti hai — rasta phislan wala hoga, safar ho to pehle nikalna behtar hai":", rasta phislan wala ho sakta hai")+".";
+  else if(kind==="rain")t="<b>Mashwara:</b> chhatri/raincoat saath rakho"+(rainTot>=20?", barish tez ho sakti hai — naalay aur kachay raston se ehtiyaat":"")+".";
+  else if(cur.temperature_2m<=2)t="<b>Mashwara:</b> sakht sardi hai — garam kapray pehno, paani ki naliyan jam sakti hain.";
+  else if(cur.wind_speed_10m>=28)t="<b>Mashwara:</b> hawa tez hai — halki cheezein bandh kar rakho.";
+  else t="<b>Mashwara:</b> mausam theek hai — bahir ke kaam ke liye acha waqt hai.";
+  var el=$("vtip");el.innerHTML=icon("jacket")+" "+t;el.style.display="block";
+}
+function tickCountdown(){
+  var vc=$("vcount");if(!countTarget){vc.style.display="none";return}
+  var ms=countTarget-Date.now();vc.style.display="inline-flex";
+  if(ms<=0){vc.innerHTML=icon(countKind==="Barf"?"snowflake":"rain")+" "+countKind+" shuru ho chuki / abhi abhi";$("cfill").style.width="100%";return}
+  var mins=Math.floor(ms/60000),hh=Math.floor(mins/60),mm=mins%60;
+  vc.innerHTML=icon(countKind==="Barf"?"snowflake":"rain")+" "+countKind+" takreeban "+(hh>0?hh+" ghante "+mm+" minute":" "+mm+" minute")+" mein";
+  var frac=Math.max(2,Math.min(100,100-(ms/36e5)/72*100));
+  $("cfill").style.width=frac.toFixed(1)+"%";
+}
+setInterval(function(){if(!document.hidden)tickCountdown()},60000);
+function render(main,multi,fromCache,cacheTime){
   var cur=main.current,daily=main.daily;
   var info=codeInfo(cur.weather_code,cur.is_day);
   $("bigicon").innerHTML=icon(info[0]);$("cond").textContent=info[1];
   animateTemp(cur.temperature_2m);
-  $("feels").textContent="Mehsoos hoga "+cur.apparent_temperature.toFixed(1)+"°C · Hawa "+dirName(cur.wind_direction_10m)+" se";
+  $("feels").innerHTML="Mehsoos hoga <b>"+cur.apparent_temperature.toFixed(1)+"°C</b> · Hawa "+dirName(cur.wind_direction_10m)+
+    ' se <span class="warrow" style="transform:rotate('+Math.round((cur.wind_direction_10m+180)%360)+'deg)">'+icon("arrow")+"</span>"+
+    (cur.wind_gusts_10m?" · jhonke "+Math.round(cur.wind_gusts_10m)+" km/h":"")+
+    (cur.surface_pressure?" · dabao "+Math.round(cur.surface_pressure)+" hPa":"");
+  $("stickyIcon").innerHTML=icon(info[0]);
+  $("stickyText").textContent="Gurian "+cur.temperature_2m.toFixed(1)+"°C · "+info[1];
   $("hum").textContent=Math.round(cur.relative_humidity_2m)+"%";
   $("wind").textContent=Math.round(cur.wind_speed_10m);
   $("hilow").textContent=Math.round(daily.temperature_2m_max[0])+"° / "+Math.round(daily.temperature_2m_min[0])+"°";
   $("sun").textContent=fmtT(daily.sunrise[0]);
-  var now=new Date(),h=now.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;
+  var now=fromCache&&cacheTime?new Date(cacheTime):new Date(),h=now.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;
   $("updated").textContent=(fromCache?"Aakhri saved · ":"LIVE · ")+h+":"+String(now.getMinutes()).padStart(2,"0")+" "+ap;
+  /* sun arc */
+  (function(){var sr=new Date(daily.sunrise[0]),ss=new Date(daily.sunset[0]),t=Date.now();
+    var f=Math.max(0,Math.min(1,(t-sr)/(ss-sr))),ang=Math.PI*(1-f);
+    var cx=170+150*Math.cos(ang),cy=86-72*Math.sin(ang),day=t>=sr&&t<=ss;
+    $("sunarc").innerHTML='<svg viewBox="0 0 340 96"><path d="M20 86 A150 72 0 0 1 320 86" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-dasharray="5 6"/>'+
+    '<line x1="8" y1="86" x2="332" y2="86" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>'+
+    '<circle cx="'+cx.toFixed(0)+'" cy="'+(day?cy:86).toFixed(0)+'" r="11" fill="'+(day?"#fde047":"#e2e8f0")+'" stroke="rgba(0,0,0,.25)"/></svg>'+
+    '<div class="lbl"><span>Suraj nikla '+fmtT(daily.sunrise[0])+'</span><span>'+(day?"Din chal raha hai":"Raat hai")+'</span><span>Doobega '+fmtT(daily.sunset[0])+'</span></div>';})();
   /* theme + particles */
   var c=cur.weather_code,theme,fx,hr=new Date().getHours();
   var cloudy=(cur.cloud_cover||0)>=45||c>=2;
@@ -1146,7 +1226,8 @@ function render(main,multi,fromCache){
   if(firstWet===null){
     $("vicon").innerHTML=icon("sun");$("vtitle").textContent="Agle 3 din barish/barf ka koi khaas chance nahi";
     $("vtext").textContent="5 models ka darmiyani faisla: aasman zyada tar saaf ya halke badal rahenge.";
-    $("vcount").style.display="none";
+    $("vcount").style.display="none";$("cbar").style.display="none";$("clabel").style.display="none";countTarget=null;
+    showTip(cur,null,0,0);
     if(fx!=="rain"&&fx!=="snow")setFx(cur.is_day?"none":"stars");
   }else{
     var startIdx=snowDominant&&firstSnow!==null?firstSnow:firstWet;
@@ -1154,10 +1235,15 @@ function render(main,multi,fromCache){
     var hrs=Math.max(0,Math.round((new Date(startTime)-Date.now())/36e5));
     $("vicon").innerHTML=icon(snowDominant?"snowflake":"rain");
     $("vtitle").textContent=snowDominant?"Barf aane wali hai, Gurian!":"Barish aane wali hai, Gurian!";
-    $("vtext").innerHTML="Shuruaat takreeban <b>"+esc(fmtDayTime(startTime))+"</b> se. Agle 72 ghanton mein kul <b>"+
+    var extra="";
+    if(snowDominant&&firstWet!==null&&firstWet<startIdx)extra=" Us se pehle <b>"+esc(fmtDayTime(next72[firstWet].time))+"</b> se barish shuru ho sakti hai, phir thand barhne par barf mein badlegi.";
+    $("vtext").innerHTML="Shuruaat takreeban <b>"+esc(fmtDayTime(startTime))+"</b> se."+extra+" Agle 72 ghanton mein kul <b>"+
       rainTot.toFixed(1)+" mm</b> barish"+(snowTot>0.05?" aur <b>"+snowTot.toFixed(1)+" cm</b> barf":"")+" ka andaza hai.";
-    var vc=$("vcount");vc.style.display="inline-flex";
-    vc.innerHTML=icon(snowDominant?"snowflake":"rain")+" "+(snowDominant?"Barf ":"Barish ")+(hrs<=0?"shuru ho chuki / abhi abhi":"takreeban "+hrs+" ghante mein");
+    countTarget=new Date(startTime).getTime();countKind=snowDominant?"Barf":"Barish";
+    $("cbar").style.display="block";$("clabel").style.display="flex";
+    $("cwhen").textContent=fmtDayTime(startTime);
+    tickCountdown();
+    showTip(cur,snowDominant?"snow":"rain",rainTot,snowTot);
     if(hrs<=12)setFx(snowDominant?"snow":"rain");
   }
   /* model table + spread */
@@ -1189,8 +1275,9 @@ function render(main,multi,fromCache){
   /* hourly */
   var hh="";
   cons.slice(base,base+48).forEach(function(x,k){
-    var inf=codeInfo(x.code===null?3:Math.round(x.code),1);
-    hh+="<div class='hour"+(k===0?" now":"")+"'><div class='t'>"+(k===0?"Abhi":fmtT(x.time))+"</div><div class='icw'>"+icon(inf[0])+"</div><b>"+
+    var xh=new Date(x.time).getHours();
+    var inf=codeInfo(x.code===null?3:Math.round(x.code),xh>=7&&xh<18?1:0);
+    hh+="<div class='hour"+(k===0?" now":"")+"'><div class='t'>"+(k===0?"Abhi":xh===0?"Kal "+fmtT(x.time):fmtT(x.time))+"</div><div class='icw'>"+icon(inf[0])+"</div><b>"+
       (x.temp===null?"--":Math.round(x.temp))+"°</b>"+
       (x.snow>=0.1?"<div class='s'>"+icon("snowflake")+" "+x.snow.toFixed(1)+"cm</div>":x.rain>=0.1?"<div class='p'>"+icon("drop")+" "+x.rain.toFixed(1)+"mm</div>":"<div class='p'>&nbsp;</div>")+"</div>";
   });
@@ -1202,39 +1289,34 @@ function render(main,multi,fromCache){
   daily.time.forEach(function(t,k){
     var inf=codeInfo(daily.weather_code[k],1),d=new Date(t+"T12:00:00");
     var left=((daily.temperature_2m_min[k]-allMin)/span*100).toFixed(1),width=((daily.temperature_2m_max[k]-daily.temperature_2m_min[k])/span*100).toFixed(1);
-    dd+="<div class='day'><div class='icw'>"+icon(inf[0])+"</div><div class='nm'><b>"+(k===0?"Aaj":dayNames[d.getDay()])+"</b><small>"+
+    dd+="<div class='day' onclick='this.classList.toggle(\"open\")'><div class='icw'>"+icon(inf[0])+"</div><div class='nm'><b>"+(k===0?"Aaj":dayNames[d.getDay()])+"</b><small>"+
       (daily.snowfall_sum[k]>0.1?icon("snowflake")+" "+daily.snowfall_sum[k].toFixed(1)+"cm":daily.precipitation_sum[k]>0.1?icon("drop")+" "+daily.precipitation_sum[k].toFixed(1)+"mm":"khushk")+
       "</small></div><div class='range'><i style='left:"+left+"%;width:"+width+"%'></i></div><div class='temps'>"+
-      Math.round(daily.temperature_2m_min[k])+"° – "+Math.round(daily.temperature_2m_max[k])+"°</div></div>";
+      Math.round(daily.temperature_2m_min[k])+"° – "+Math.round(daily.temperature_2m_max[k])+"°</div>"+
+      "<div class='more'>"+esc(inf[1])+" · Barish "+(daily.precipitation_sum[k]||0).toFixed(1)+" mm · Barf "+(daily.snowfall_sum[k]||0).toFixed(1)+
+      " cm"+(daily.precipitation_hours&&daily.precipitation_hours[k]?" · takreeban "+Math.round(daily.precipitation_hours[k])+" ghante barish/barf":"")+
+      (daily.wind_speed_10m_max&&daily.wind_speed_10m_max[k]?" · hawa zyada se zyada "+Math.round(daily.wind_speed_10m_max[k])+" km/h":"")+
+      "<br>Suraj niklega "+fmtT(daily.sunrise[k])+" · doobega "+fmtT(daily.sunset[k])+"</div></div>";
   });
   $("days").innerHTML=dd;
 
   drawChart(cons.slice(base,base+48));
-  /* nearest wet grid point + cloud movement */
-  if(gridData){
-    var gi=hourIndex(gridData.times),best=null;
-    gridData.series.forEach(function(s,j){
-      var amt=Math.max(s.hourly.precipitation[gi]||0,s.hourly.snowfall[gi]||0);
-      if(amt>0.1){var p=gridData.pts[j],dist=Math.sqrt(Math.pow((p[0]-LAT)*111,2)+Math.pow((p[1]-LON)*91,2));
-        if(!best||dist<best.dist)best={dist:dist,p:p,snow:(s.hourly.snowfall[gi]||0)>0.08};}
-    });
-    $("radarNote").textContent=(best?
-      "Sab se qareeb "+(best.snow?"barf":"barish")+" takreeban "+Math.round(best.dist)+" km door, "+
-      dirName(Math.atan2(best.p[1]-LON,best.p[0]-LAT)*180/Math.PI)+" ki taraf hai. ":
-      "Aas paas ke ilaqay mein is waqt barish/barf nazar nahi aa rahi. ")+
-      "Badal hawa ke saath "+dirName((cur.wind_direction_10m+180)%360)+" ki taraf barh rahe hain ("+Math.round(cur.wind_speed_10m)+" km/h).";
-  }
+  lastCur=cur;updateRadarNote(cur);
 }
 function drawChart(data){
-  var c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+  lastChartData=data;
+  var c=$("chart"),dpr=Math.min(2,window.devicePixelRatio||1);
+  var cw=c.clientWidth||340,ch=220;
+  c.width=cw*dpr;c.height=ch*dpr;
+  var x=c.getContext("2d");x.scale(dpr,dpr);x.clearRect(0,0,cw,ch);
   var temps=data.map(function(d){return d.temp}).filter(function(v){return v!==null});
   if(!temps.length)return;
   var mn=Math.floor(Math.min.apply(0,temps))-1,mx=Math.ceil(Math.max.apply(0,temps))+1;
-  var W=c.width,H=c.height,padL=44,padR=14,padT=26,padB=44;
+  var W=cw,H=ch,padL=36,padR=10,padT=24,padB=34;
   function X(i){return padL+(W-padL-padR)*i/(data.length-1)}
   function Y(t){return padT+(H-padT-padB)*(1-(t-mn)/(mx-mn))}
-  x.strokeStyle="rgba(255,255,255,.25)";x.fillStyle="rgba(255,255,255,.85)";x.font="20px system-ui";
-  [mn,Math.round((mn+mx)/2),mx].forEach(function(t){x.beginPath();x.moveTo(padL,Y(t));x.lineTo(W-padR,Y(t));x.stroke();x.fillText(t+"°",4,Y(t)+6)});
+  x.strokeStyle="rgba(255,255,255,.25)";x.fillStyle="rgba(255,255,255,.85)";x.font="12px system-ui";
+  [mn,Math.round((mn+mx)/2),mx].forEach(function(t){x.beginPath();x.moveTo(padL,Y(t));x.lineTo(W-padR,Y(t));x.stroke();x.fillText(t+"°",3,Y(t)+4)});
   var bw=(W-padL-padR)/data.length;
   data.forEach(function(d,i){
     var amt=Math.max(d.rain,d.snow*1.4);if(amt<=0.03)return;
@@ -1242,34 +1324,34 @@ function drawChart(data){
     x.fillStyle=d.snow>0.08?"rgba(255,255,255,.92)":"rgba(56,189,248,.85)";
     x.fillRect(X(i)-bw*.36,H-padB-bh,bw*.72,bh);
   });
-  x.strokeStyle="#fbbf24";x.lineWidth=4;x.lineJoin="round";x.beginPath();
+  x.strokeStyle="#fbbf24";x.lineWidth=3;x.lineJoin="round";x.beginPath();
   data.forEach(function(d,i){if(d.temp===null)return;i===0?x.moveTo(X(i),Y(d.temp)):x.lineTo(X(i),Y(d.temp))});
   x.stroke();
-  x.fillStyle="#fde68a";x.font="bold 21px system-ui";
-  data.forEach(function(d,i){if(i%12===0&&d.temp!==null)x.fillText(Math.round(d.temp)+"°",X(i)-12,Y(d.temp)-12)});
-  x.fillStyle="rgba(255,255,255,.9)";x.font="19px system-ui";
-  data.forEach(function(d,i){if(i%6===0)x.fillText(fmtT(d.time),X(i)-20,H-14)});
+  x.fillStyle="#fde68a";x.font="bold 12.5px system-ui";
+  data.forEach(function(d,i){if(i%12===0&&d.temp!==null)x.fillText(Math.round(d.temp)+"°",X(i)-10,Y(d.temp)-9)});
+  x.fillStyle="rgba(255,255,255,.9)";x.font="11.5px system-ui";
+  data.forEach(function(d,i){if(i%6===0)x.fillText(fmtT(d.time),X(i)-16,H-10)});
 }
 function loadAll(manual){
   var btn=$("refreshBtn");btn.classList.add("spin");
   var mainUrl="https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+
-    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day,precipitation,cloud_cover"+
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,is_day,precipitation,cloud_cover"+
     "&minutely_15=precipitation,snowfall,weather_code"+
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,sunrise,sunset"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,precipitation_hours,wind_speed_10m_max,sunrise,sunset"+
     "&timezone=Asia%2FKarachi&forecast_days=7";
   var multiUrl="https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+
     "&hourly=temperature_2m,precipitation,snowfall,weather_code&models="+MODELS.map(function(m){return m[0]}).join(",")+
     "&timezone=Asia%2FKarachi&forecast_days=4";
   var jobs=[fetch(mainUrl).then(function(r){return r.json()}),fetch(multiUrl).then(function(r){return r.json()})];
   if(radarMap)loadRadar().catch(function(){});
-  var gridJob=fcMap?loadGrid().catch(function(){}):Promise.resolve();
+  var gridJob=loadGrid().catch(function(){});
   Promise.all(jobs).then(function(res){
     lastLoad=Date.now();
     try{localStorage.setItem("gurianCache",JSON.stringify({t:lastLoad,main:res[0],multi:res[1]}))}catch(e){}
     return gridJob.then(function(){render(res[0],res[1],false)});
   }).catch(function(){
     var cached=null;try{cached=JSON.parse(localStorage.getItem("gurianCache"))}catch(e){}
-    if(cached){render(cached.main,cached.multi,true);
+    if(cached){render(cached.main,cached.multi,true,cached.t);
       $("updated").textContent="Internet nahi — aakhri saved forecast dikha raha hoon";}
     else{$("cond").textContent="Internet nahi mil raha";$("vtext").textContent="Net check karke Refresh dabao.";}
   }).then(function(){btn.classList.remove("spin")});
@@ -1278,7 +1360,7 @@ window.onAppResume=function(){if(Date.now()-lastLoad>5*60*1000)loadAll(false)};
 setInterval(function(){if(!document.hidden)loadAll(false)},5*60*1000);
 /* pull to refresh */
 var pullY=null;
-addEventListener("touchstart",function(e){if(scrollY<=0)pullY=e.touches[0].clientY},{passive:true});
+addEventListener("touchstart",function(e){if(scrollY<=0&&!e.target.closest(".map,.scroll,input,button"))pullY=e.touches[0].clientY;else pullY=null},{passive:true});
 addEventListener("touchmove",function(e){
   if(pullY===null)return;var d=e.touches[0].clientY-pullY;
   if(d>10&&scrollY<=0)$("pull").style.height=Math.min(52,d*.55)+"px";
@@ -1297,6 +1379,16 @@ document.addEventListener("visibilitychange",function(){
 document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=icon(el.getAttribute("data-icon"))});
 $("radarPlay").innerHTML=icon("play");$("fcPlay").innerHTML=icon("play");
 $("vicon").innerHTML=icon("compass");$("bigicon").innerHTML=icon("cloudSun");
+if("IntersectionObserver" in window){
+  var rio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{threshold:.06});
+  document.querySelectorAll(".card").forEach(function(c){rio.observe(c)});
+}else document.querySelectorAll(".card").forEach(function(c){c.classList.add("in")});
+var stickyOn=false;
+addEventListener("scroll",function(){
+  var on=scrollY>560;
+  if(on!==stickyOn){stickyOn=on;$("sticky").className=on?"show":"";}
+},{passive:true});
 initMapsLazy();
 loadAll(false);
 </script>
