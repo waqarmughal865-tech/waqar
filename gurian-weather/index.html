@@ -823,6 +823,39 @@ body.foggy #fog{opacity:1}
 @keyframes ringpulse{from{transform:scale(.5);opacity:1}to{transform:scale(2.6);opacity:0}}
 .countdown{animation:countpulse 2s ease-in-out infinite}
 @keyframes countpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ===== advanced radar v1.7 ===== */
+.radarcard{margin-left:8px;margin-right:8px;padding:16px 12px}
+.mapwrap{position:relative;margin-top:12px}
+.mapwrap .map{height:min(540px,74vh);border-radius:19px}
+.mapwrap.fs{position:fixed;inset:0;z-index:9999;margin:0;background:#020617}
+.mapwrap.fs .map{height:100%;border-radius:0;border:0}
+.mapbtn{position:absolute;z-index:800;background:rgba(8,25,47,.92);color:#fff;border:1px solid rgba(255,255,255,.4);
+ border-radius:12px;padding:10px 13px;font-weight:800;font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.fsbtn{top:12px;right:12px}
+.mapbadge{position:absolute;z-index:800;left:12px;bottom:12px;background:rgba(220,38,38,.92);color:#fff;
+ border-radius:999px;padding:6px 12px;font-weight:900;font-size:12px;letter-spacing:.6px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.mapbadge.fc{background:rgba(37,99,235,.94)} .mapbadge.past{background:rgba(71,85,105,.94)}
+.leaflet-layer{transition:opacity .45s ease}
+.rrow{display:flex;gap:8px;align-items:center;margin-top:11px;flex-wrap:wrap}
+.rrow .sp{flex:1}
+.seg{display:flex;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:3px}
+.seg button,.chipbtn{background:transparent;color:#e0f2fe;border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
+.seg button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1005}
+.chipbtn{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.25)}
+.chipbtn.on{background:rgba(56,189,248,.38);border-color:#7dd3fc;color:#fff}
+.chipbtn:active,.seg button:active{transform:scale(.96)}
+.oprow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:800}
+.oprow input{flex:1;accent-color:#38bdf8;min-width:0}
+.gradlegend{margin-top:12px}
+.gradlegend .bar{height:13px;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#22c55e,#a3e635,#eab308,#f97316,#ef4444,#a855f7)}
+.gradlegend .lbl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;opacity:.92;margin-top:4px}
+.townlabel{background:transparent;border:0;color:#fff;font-weight:900;font-size:11.5px;text-shadow:0 1px 5px #000,0 0 8px #000;white-space:nowrap;pointer-events:none}
+.townlabel:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fde047;border:1.5px solid #111827;margin-right:5px;vertical-align:1px}
+.ringlabel{background:rgba(8,25,47,.75);border:0;color:#bae6fd;font-weight:900;font-size:10.5px;border-radius:99px;padding:2px 7px;pointer-events:none}
+.leaflet-tooltip.townlabel,.leaflet-tooltip.ringlabel{box-shadow:none}
+.leaflet-tooltip.townlabel:before,.leaflet-tooltip.ringlabel:before{display:none}
+body.fsopen{overflow:hidden}
 </style>
 </head>
 <body>
@@ -871,17 +904,38 @@ body.foggy #fog{opacity:1}
   <div class="small" id="nowcastNote"></div>
 </div>
 
-<div class="card">
-  <h2 class="sec"><span data-icon="radar"></span> Live Radar — badal kidhar ja rahe hain</h2>
-  <div class="small">Ungli se map ghumao, pinch ya +/− se zoom karo. Laal pin Gurian hai, dairay 25 aur 50 km ke hain. Map: Esri satellite.</div>
-  <div class="map" id="radarMap" style="margin-top:12px"></div>
+<div class="card radarcard" id="radarCard">
+  <h2 class="sec"><span data-icon="radar"></span> Advanced Live Radar</h2>
+  <div class="small">Ungli se map ghumao, pinch ya +/− se zoom karo. Slider peeche le jao to pichle 2 ghante, aage le jao to aane wale 24 ghante ka forecast. Map par tap karo to Gurian se doori pata chalegi.</div>
+  <div class="mapwrap" id="radarWrap">
+    <div class="map" id="radarMap"></div>
+    <button class="mapbtn fsbtn" id="radarFs">Bara karo</button>
+    <div class="mapbadge" id="radarBadge">LIVE</div>
+  </div>
   <div class="controls">
     <button class="playbtn" id="radarPlay" aria-label="Radar play"></button>
     <input type="range" id="radarSlider" min="0" max="0" value="0">
     <span class="timelabel" id="radarTime">--:--</span>
   </div>
-  <div class="legend"><span><i style="background:#22c55e"></i>Halki</span><span><i style="background:#eab308"></i>Darmiyani</span><span><i style="background:#ef4444"></i>Tez barish/barf</span></div>
+  <div class="rrow">
+    <div class="seg" id="radarModeSeg">
+      <button data-mode="live">Sirf Radar</button><button data-mode="both" class="on">Dono</button><button data-mode="forecast">Forecast</button>
+    </div>
+    <span class="sp"></span>
+    <button class="chipbtn" id="radarSpeed">Raftaar 1x</button>
+  </div>
+  <div class="rrow">
+    <div class="seg" id="baseSeg">
+      <button data-base="sat" class="on">Satellite</button><button data-base="street">Sadak</button><button data-base="dark">Dark</button>
+    </div>
+    <button class="chipbtn on" id="labelsBtn">Naam</button>
+    <button class="chipbtn on" id="ringsBtn">Dairay</button>
+    <button class="chipbtn" id="schemeBtn">Rang: Rainbow</button>
+  </div>
+  <div class="oprow"><span>Radar saaf</span><input type="range" id="radarOpacity" min="25" max="100" value="80"><span id="radarOpacityVal">80%</span></div>
+  <div class="gradlegend"><div class="bar"></div><div class="lbl"><span>Halki</span><span>Darmiyani</span><span>Tez</span><span>Bahut tez</span></div></div>
   <p class="small" id="radarNote">Radar load ho raha hai…</p>
+  <p class="small" id="tapNote"></p>
 </div>
 
 <div class="card">
@@ -920,7 +974,7 @@ body.foggy #fog{opacity:1}
   <tbody id="modelRows"></tbody></table></div>
 </div>
 
-<footer>Data: Open-Meteo (5 models) + RainViewer radar<br>Har 5 minute khud update hota hai · Neeche kheench kar bhi refresh kar sakte ho<br>Gurian Weather live page v1.6 · Changing khud live ho jati hai, app dobara install nahi karna parta</footer>
+<footer>Data: Open-Meteo (5 models) + RainViewer radar<br>Har 5 minute khud update hota hai · Neeche kheench kar bhi refresh kar sakte ho<br>Gurian Weather live page v1.7 · Changing khud live ho jati hai, app dobara install nahi karna parta</footer>
 </div>
 
 <script>
@@ -1024,21 +1078,42 @@ var fxLast=0;
   });})(0);
 
 /* ---------- maps ---------- */
-function baseMap(id,zoom){
+function baseMap(id,zoom,advanced){
   var m=L.map(id,{zoomControl:true,attributionControl:false,preferCanvas:true,
     fadeAnimation:false,markerZoomAnimation:false,zoomSnap:.5,wheelPxPerZoomLevel:90}).setView([LAT,LON],zoom);
-  /* Esri satellite + place labels: free, no API key (purana map key maang raha tha) */
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:16,maxNativeZoom:18,updateWhenZooming:false,keepBuffer:1}).addTo(m);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:16,maxNativeZoom:18,updateWhenZooming:false,keepBuffer:1,opacity:.92}).addTo(m);
-  L.circle([LAT,LON],{radius:25000,color:"#fbbf24",weight:1.5,dashArray:"6 7",fill:false}).addTo(m);
-  L.circle([LAT,LON],{radius:50000,color:"#38bdf8",weight:1.5,dashArray:"6 7",fill:false}).addTo(m);
+  var opts={maxZoom:16,maxNativeZoom:18,updateWhenZooming:false,keepBuffer:1};
+  m._bases={
+    sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",Object.assign({zIndex:1},opts)),
+    street:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",Object.assign({zIndex:1},opts)),
+    dark:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",Object.assign({zIndex:1},opts))
+  };
+  m._baseKey="sat";m._bases.sat.addTo(m);
+  m._labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+    Object.assign({zIndex:5,opacity:.92},opts));
+  m._labels.addTo(m);
+  m._rings=L.layerGroup();
+  (advanced?[10000,25000,50000,100000]:[25000,50000]).forEach(function(r,i){
+    var cols=["#4ade80","#fbbf24","#38bdf8","#c084fc"];
+    L.circle([LAT,LON],{radius:r,color:cols[i],weight:1.6,dashArray:"6 7",fill:false,interactive:false}).addTo(m._rings);
+    if(advanced)L.marker([LAT+r/111320,LON],{interactive:false,icon:L.divIcon({className:"",html:'<span class="ringlabel">'+(r/1000)+' km</span>',iconSize:[52,18],iconAnchor:[26,9]})}).addTo(m._rings);
+  });
+  m._rings.addTo(m);
+  if(advanced){
+    var towns=[["Muzaffarabad",34.3700,73.4711],["Garhi Dupatta",34.2269,73.6147],["Hattian Bala",34.1731,73.7439],
+      ["Athmuqam",34.5847,73.9006],["Balakot",34.5455,73.3500],["Mansehra",34.3306,73.2011],
+      ["Abbottabad",34.1463,73.2117],["Murree",33.9070,73.3943],["Bagh",33.9808,73.7719],["Rawalakot",33.8544,73.7636]];
+    m._towns=L.layerGroup();
+    towns.forEach(function(t){
+      L.marker([t[1],t[2]],{interactive:false,icon:L.divIcon({className:"",html:'<span class="townlabel">'+t[0]+'</span>',iconSize:[110,18],iconAnchor:[4,9]})}).addTo(m._towns);
+    });
+    m._towns.addTo(m);
+  }
   L.marker([LAT,LON],{icon:L.divIcon({className:"",html:'<div class="pinwrap"><div class="ring"></div><div class="pin">'+icon("pin")+'</div></div>',iconSize:[44,44],iconAnchor:[22,40]})}).addTo(m).bindPopup("Gurian Masjid");
   return m;
 }
 var radarMap=null,fcMap=null,radarLayers=[],radarFrames=[],radarIdx=0,radarTimer=null,fcCircles=[],gridData=null,fcTimer=null,radarHost="",radarLiveIdx=-1,lastCons=null,countTarget=null,countKind="";
-function initRadarMap(){if(radarMap)return;radarMap=baseMap("radarMap",8);
+var radarMode="both",radarSpeedMs=820,radarScheme=7,radarOpacity=.80,radarFcCircles=[],tapMarker=null,FC_HOURS=24;
+function initRadarMap(){if(radarMap)return;radarMap=baseMap("radarMap",8,true);bindRadarTap();ensureRadarFcCircles();
   setTimeout(function(){radarMap.invalidateSize()},60);loadRadar();}
 function initFcMap(){if(fcMap)return;fcMap=baseMap("fcMap",7);
   setTimeout(function(){fcMap.invalidateSize()},60);
@@ -1061,26 +1136,116 @@ function initMapsLazy(){
 }
 function radarLayer(j){
   if(radarLayers[j])return radarLayers[j];
-  var l=L.tileLayer(radarHost+radarFrames[j].path+"/256/{z}/{x}/{y}/2/1_1.png",
-    {opacity:0,maxZoom:16,maxNativeZoom:12,updateWhenZooming:false,keepBuffer:1});
+  var l=L.tileLayer(radarHost+radarFrames[j].path+"/256/{z}/{x}/{y}/"+radarScheme+"/1_1.png",
+    {opacity:0,zIndex:3,maxZoom:16,maxNativeZoom:12,updateWhenZooming:false,keepBuffer:1});
   l.addTo(radarMap);radarLayers[j]=l;return l;
 }
+function timelineLen(){
+  if(radarMode==="live")return Math.max(1,radarFrames.length);
+  if(radarMode==="forecast")return FC_HOURS;
+  return Math.max(1,radarFrames.length)+FC_HOURS;
+}
+function updateTimeline(keep){
+  $("radarSlider").max=Math.max(0,timelineLen()-1);
+  if(keep!==undefined)showRadar(keep);
+}
+function ensureRadarFcCircles(){
+  if(!radarMap||!gridData||radarFcCircles.length)return;
+  gridData.pts.forEach(function(p){
+    var c=L.circle(p,{radius:9000,color:"transparent",fillColor:"#38bdf8",fillOpacity:0,weight:0,interactive:false}).addTo(radarMap);
+    radarFcCircles.push(c);});
+}
+function hideRadarFc(){radarFcCircles.forEach(function(c){c.setStyle({fillOpacity:0})})}
+function showRadarForecast(off){
+  ensureRadarFcCircles();
+  if(!gridData){loadGrid();$("radarTime").textContent="Forecast load…";return}
+  var base=hourIndex(gridData.times),idx=Math.min(base+off+1,gridData.times.length-1);
+  gridData.series.forEach(function(sv,j){
+    if(!radarFcCircles[j])return;
+    var rain=(sv.hourly.rain[idx]||0)+(sv.hourly.showers[idx]||0),snow=sv.hourly.snowfall[idx]||0;
+    var amt=Math.max(rain,snow);
+    radarFcCircles[j].setStyle({fillColor:snow>=0.05&&snow>=rain?"#ffffff":amt>=2.5?"#ef4444":amt>=1?"#eab308":"#38bdf8",
+      fillOpacity:amt<=0.05?0:Math.min(.82,.30+amt*.16)});
+    radarFcCircles[j].setRadius(9000+Math.min(17000,amt*5400));
+  });
+  $("radarTime").textContent=(off===0?"Abhi · ":"")+fmtDayTime(gridData.times[Math.max(0,idx-1)]);
+  var b=$("radarBadge");b.textContent="FORECAST";b.className="mapbadge fc";
+}
 function showRadar(i){
-  if(!radarFrames.length||!radarMap)return;
-  radarIdx=Math.max(0,Math.min(i,radarFrames.length-1));
-  radarLayer(radarIdx);
-  if(radarIdx+1<radarFrames.length)radarLayer(radarIdx+1); /* agla frame pehle se tayyar */
-  radarLayers.forEach(function(l,j){if(l)l.setOpacity(j===radarIdx?0.72:0)});
-  $("radarTime").textContent=fmtEpochPK(radarFrames[radarIdx].time*1000)+(radarIdx===radarLiveIdx?" · LIVE":radarIdx>radarLiveIdx?" · andaza":"");
+  if(!radarMap)return;
+  radarIdx=Math.max(0,Math.min(i,timelineLen()-1));
   $("radarSlider").value=radarIdx;
+  var isFc=radarMode==="forecast"||(radarMode==="both"&&radarIdx>=radarFrames.length);
+  if(isFc){
+    radarLayers.forEach(function(l){if(l)l.setOpacity(0)});
+    showRadarForecast(radarMode==="forecast"?radarIdx:radarIdx-radarFrames.length);
+    return;
+  }
+  hideRadarFc();
+  if(!radarFrames.length){$("radarTime").textContent="--:--";return}
+  var fi=Math.min(radarIdx,radarFrames.length-1);
+  radarLayer(fi);
+  if(fi+1<radarFrames.length)radarLayer(fi+1);
+  radarLayers.forEach(function(l,j){if(l)l.setOpacity(j===fi?radarOpacity:0)});
+  var live=fi===radarLiveIdx;
+  $("radarTime").textContent=fmtEpochPK(radarFrames[fi].time*1000)+(live?" · LIVE":fi>radarLiveIdx?" · andaza":"");
+  var b=$("radarBadge");b.textContent=live?"LIVE":fi>radarLiveIdx?"ANDAZA":"PEHLE";
+  b.className="mapbadge"+(live?"":" past");
+}
+function bindRadarTap(){
+  radarMap.on("click",function(e){
+    var dLat=(e.latlng.lat-LAT)*111.32,dLon=(e.latlng.lng-LON)*91.0;
+    var dist=Math.sqrt(dLat*dLat+dLon*dLon);
+    var dir=dirName(Math.atan2(dLon,dLat)*180/Math.PI);
+    if(tapMarker)radarMap.removeLayer(tapMarker);
+    tapMarker=L.circleMarker(e.latlng,{radius:8,color:"#fff",weight:2.5,fillColor:"#f59e0b",fillOpacity:1}).addTo(radarMap);
+    $("tapNote").textContent="Tap wali jagah Gurian se takreeban "+(dist<1?Math.round(dist*1000)+" meter":dist.toFixed(1)+" km")+" door hai, "+dir+" ki taraf.";
+  });
 }
 $("radarSlider").addEventListener("input",function(){stopRadar();showRadar(+this.value)});
 function stopRadar(){if(radarTimer){clearInterval(radarTimer);radarTimer=null;$("radarPlay").innerHTML=icon("play")}}
 $("radarPlay").addEventListener("click",function(){
   if(radarTimer){stopRadar();return}
   this.innerHTML=icon("pause");
-  radarTimer=setInterval(function(){showRadar(radarIdx>=radarFrames.length-1?0:radarIdx+1)},900);
+  radarTimer=setInterval(function(){showRadar(radarIdx>=timelineLen()-1?0:radarIdx+1)},radarSpeedMs);
 });
+
+/* radar controls */
+(function(){
+  function seg(id,attr,fn){var el=$(id);if(!el)return;el.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    el.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    fn(b.getAttribute(attr));});}
+  seg("radarModeSeg","data-mode",function(m){initRadarMap();radarMode=m;stopRadar();
+    updateTimeline(m==="live"?Math.max(0,radarLiveIdx):m==="forecast"?0:Math.max(0,radarLiveIdx));});
+  seg("baseSeg","data-base",function(k){initRadarMap();
+    if(radarMap._baseKey===k)return;
+    radarMap.removeLayer(radarMap._bases[radarMap._baseKey]);
+    radarMap._baseKey=k;radarMap._bases[k].addTo(radarMap);
+    radarLayers.forEach(function(l){if(l&&l.bringToFront)l.bringToFront()});
+    if(radarMap.hasLayer(radarMap._labels))radarMap._labels.bringToFront();});
+  $("labelsBtn").addEventListener("click",function(){initRadarMap();var on=!radarMap.hasLayer(radarMap._labels);
+    if(on)radarMap._labels.addTo(radarMap);else radarMap.removeLayer(radarMap._labels);
+    this.classList.toggle("on",on);});
+  $("ringsBtn").addEventListener("click",function(){initRadarMap();var on=!radarMap.hasLayer(radarMap._rings);
+    if(on)radarMap._rings.addTo(radarMap);else radarMap.removeLayer(radarMap._rings);
+    this.classList.toggle("on",on);});
+  var schemes=[[7,"Rainbow"],[4,"TWC"],[6,"NEXRAD"],[2,"Neela"]],si=0;
+  $("schemeBtn").addEventListener("click",function(){initRadarMap();si=(si+1)%schemes.length;
+    radarScheme=schemes[si][0];this.textContent="Rang: "+schemes[si][1];
+    radarLayers.forEach(function(l){if(l)radarMap.removeLayer(l)});radarLayers=[];showRadar(radarIdx);});
+  var speeds=[[820,"1x"],[430,"2x"],[1500,"0.5x"]],spi=0;
+  $("radarSpeed").addEventListener("click",function(){spi=(spi+1)%speeds.length;
+    radarSpeedMs=speeds[spi][0];this.textContent="Raftaar "+speeds[spi][1];
+    if(radarTimer){stopRadar();$("radarPlay").click();}});
+  $("radarOpacity").addEventListener("input",function(){radarOpacity=+this.value/100;
+    $("radarOpacityVal").textContent=this.value+"%";if(radarMap)showRadar(radarIdx);});
+  $("radarFs").addEventListener("click",function(){initRadarMap();
+    var w=$("radarWrap"),on=!w.classList.contains("fs");
+    w.classList.toggle("fs",on);document.body.classList.toggle("fsopen",on);
+    this.textContent=on?"Band karo":"Bara karo";
+    setTimeout(function(){radarMap.invalidateSize()},90);});
+})();
 function loadRadar(){
   if(!radarMap)return Promise.resolve();
   return fetch("https://api.rainviewer.com/public/weather-maps.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -1090,10 +1255,9 @@ function loadRadar(){
     var past=(d.radar&&d.radar.past)||[];
     radarFrames=past.concat((d.radar&&d.radar.nowcast)||[]);
     radarLiveIdx=past.length-1;
-    if(!radarFrames.length){$("radarSlider").max=0;$("radarTime").textContent="--:--";
+    if(!radarFrames.length){updateTimeline();$("radarSlider").max=Math.max(0,timelineLen()-1);$("radarTime").textContent="--:--";
       $("radarNote").textContent="Radar is waqt dastiyab nahi — thodi dair baad refresh karo.";return}
-    $("radarSlider").max=radarFrames.length-1;
-    showRadar(Math.max(0,radarLiveIdx));
+    updateTimeline(Math.max(0,radarLiveIdx));
   }).catch(function(){
     if(!radarFrames.length)$("radarNote").textContent="Radar load nahi ho saka — internet check karke refresh karo.";
   });
@@ -1108,7 +1272,7 @@ function loadGrid(){
     if(!Array.isArray(d)||!d[0]||!d[0].hourly)throw 0;
     gridData={pts:pts,times:d[0].hourly.time,series:d};
     $("fcNote").textContent="";
-    if(lastCur)updateRadarNote(lastCur);
+    if(lastCur)updateRadarNote(lastCur);ensureRadarFcCircles();updateTimeline();
     if(!fcMap)return;
     fcCircles.forEach(function(c){fcMap.removeLayer(c)});fcCircles=[];
     pts.forEach(function(p){var c=L.circle(p,{radius:9000,color:"transparent",fillColor:"#38bdf8",fillOpacity:0,weight:0}).addTo(fcMap);fcCircles.push(c)});
@@ -1154,12 +1318,21 @@ function updateRadarNote(cur){
     if(Math.max(rain,snow)>0.1){var p=gridData.pts[j],dist=Math.sqrt(Math.pow((p[0]-LAT)*111,2)+Math.pow((p[1]-LON)*91,2));
       if(!best||dist<best.dist)best={dist:dist,p:p,snow:snow>=0.05&&snow>=rain};}
   });
+  var eta="";
+  if(best&&best.dist>=5&&cur.wind_speed_10m>=4){
+    var toGurian=(Math.atan2((LON-best.p[1])*91,(LAT-best.p[0])*111)*180/Math.PI+360)%360;
+    var windTo=(cur.wind_direction_10m+180)%360;
+    var diff=Math.abs(((windTo-toGurian+540)%360)-180);
+    if(diff<=45){var hrsEta=best.dist/cur.wind_speed_10m;
+      eta=" Agar yahi rukh raha to takreeban "+(hrsEta<1?Math.round(hrsEta*60)+" minute":hrsEta.toFixed(1)+" ghante")+" mein Gurian tak pohonch sakti hai.";}
+    else eta=" Hawa ka rukh isay Gurian se door le ja raha hai.";
+  }
   $("radarNote").textContent=(best?(best.dist<5?
     "Model ke hisaab se "+(best.snow?"barf":"barish")+" Gurian ke qareeb hi hai. ":
     "Model ke hisaab se sab se qareeb "+(best.snow?"barf":"barish")+" takreeban "+Math.round(best.dist)+" km door, "+
     dirName(Math.atan2((best.p[1]-LON)*91,(best.p[0]-LAT)*111)*180/Math.PI)+" ki taraf hai. "):
     "Aas paas ke ilaqay mein is ghante barish/barf ka andaza nahi hai. ")+
-    "Badal hawa ke saath "+dirName((cur.wind_direction_10m+180)%360)+" ki taraf barh rahe hain ("+Math.round(cur.wind_speed_10m)+" km/h).";
+    "Badal hawa ke saath "+dirName((cur.wind_direction_10m+180)%360)+" ki taraf barh rahe hain ("+Math.round(cur.wind_speed_10m)+" km/h)."+eta;
 }
 function animateTemp(to){
   var el=$("temp"),from=parseFloat(el.textContent)||0,t0=performance.now();
